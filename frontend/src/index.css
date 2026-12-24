@@ -1,0 +1,379 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimal integration layer on top of src/styles/deepseek-upstream.css (imported in main.tsx) */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font-family: var(--dsw-font-family);
+}
+
+/* Allow admin/auth pages to scroll naturally while chat shell uses upstream full-viewport lock */
+body.ls-scrollable {
+  overflow: auto;
+}
+
+/* Upstream textarea auto-grow mirror alignment inside ._77cefa5 */
+._77cefa5 ._24fad49 {
+  position: relative;
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+._77cefa5 ._27c9245 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+._77cefa5 ._27c9245::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+._77cefa5 .b13855df {
+  visibility: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* Upstream send/stop circle button styling matching yZ._52c986b */
+.ls-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dsw-alias-brand-primary);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.16s ease, opacity 0.16s ease, transform 0.12s ease;
+  flex-shrink: 0;
+}
+
+.ls-send-btn:hover:not(:disabled) {
+  background-color: var(--dsw-alias-button-primary-hover);
+}
+
+.ls-send-btn:disabled {
+  background-color: var(--dsw-alias-button-primary-dimmed);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Upstream action icon button matching .ds-icon-button */
+.ls-action-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ls-action-icon-btn:hover {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+
+/* Upstream toggle button button reset */
+button.ds-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--dsl-toggle-button-height, 34px);
+  padding: var(--dsl-toggle-button-padding, 0 12px);
+  border-radius: 9999px;
+  border: 1px solid var(--dsl-toggle-button-border-color, var(--dsw-alias-border-l2));
+  background-color: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+button.ds-toggle-button:hover:not(:disabled) {
+  background-color: var(--dsl-toggle-button-color-hover, var(--dsw-alias-interactive-bg-hover));
+}
+
+button.ds-toggle-button.ds-toggle-button--selected {
+  background-color: var(--dsw-alias-button-ghost-active-fill);
+  border-color: var(--dsw-alias-button-ghost-active-border);
+  color: var(--dsw-alias-brand-text);
+}
+
+button.ds-toggle-button.ds-toggle-button--selected:hover:not(:disabled) {
+  background-color: var(--dsw-alias-button-ghost-active-hover);
+}
+
+button.ds-toggle-button.ds-toggle-button--disabled,
+button.ds-toggle-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Ensure sidebar item alignment & flex inside upstream ._546d736 */
+._546d736.ls-chat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+._546d736.ls-chat-item:hover:not(.b64fb9ae) {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+/* Upstream code block fallback styling for highlight.js inside .md-code-block */
+.md-code-block pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--ds-font-family-code, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.ds-markdown .md-code-block > pre > code {
+  display: block;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: inherit !important;
+  line-height: inherit;
+  text-align: left;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  font-family: inherit;
+}
+
+.md-code-block-light {
+  --dsl-code-block-banner-background-color: #eceef2;
+  background-color: #f6f8fa;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 12px 0;
+  border: 1px solid var(--dsw-alias-border-l1);
+}
+
+.md-code-block-dark {
+  --dsl-code-block-banner-background-color: #2f3138;
+  background-color: #1e2026;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 12px 0;
+  border: 1px solid var(--dsw-alias-border-l1);
+}
+
+.md-code-block-infostring {
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-family: var(--ds-font-family-code, ui-monospace, monospace);
+  display: flex;
+  align-items: center;
+}
+
+.md-code-block-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Highlight.js light + dark adaptive colors */
+.hljs {
+  color: #24292f;
+}
+body[data-ds-dark-theme] .hljs {
+  color: #e6edf3;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #6e7781;
+  font-style: italic;
+}
+body[data-ds-dark-theme] .hljs-comment,
+body[data-ds-dark-theme] .hljs-quote {
+  color: #8b949e;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #cf222e;
+}
+body[data-ds-dark-theme] .hljs-keyword,
+body[data-ds-dark-theme] .hljs-selector-tag,
+body[data-ds-dark-theme] .hljs-subst {
+  color: #ff7b72;
+}
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: #0a3069;
+}
+body[data-ds-dark-theme] .hljs-string,
+body[data-ds-dark-theme] .hljs-doctag,
+body[data-ds-dark-theme] .hljs-regexp {
+  color: #a5d6ff;
+}
+.hljs-title,
+.hljs-section,
+.hljs-title.function_ {
+  color: #8250df;
+}
+body[data-ds-dark-theme] .hljs-title,
+body[data-ds-dark-theme] .hljs-section,
+body[data-ds-dark-theme] .hljs-title.function_ {
+  color: #d2a8ff;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-tag .hljs-attr {
+  color: #0550ae;
+}
+body[data-ds-dark-theme] .hljs-number,
+body[data-ds-dark-theme] .hljs-literal,
+body[data-ds-dark-theme] .hljs-variable,
+body[data-ds-dark-theme] .hljs-tag .hljs-attr {
+  color: #79c0ff;
+}
+.hljs-type,
+.hljs-built_in,
+.hljs-title.class_ {
+  color: #953800;
+}
+body[data-ds-dark-theme] .hljs-type,
+body[data-ds-dark-theme] .hljs-built_in,
+body[data-ds-dark-theme] .hljs-title.class_ {
+  color: #ffa657;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-name {
+  color: #116329;
+}
+body[data-ds-dark-theme] .hljs-attr,
+body[data-ds-dark-theme] .hljs-attribute,
+body[data-ds-dark-theme] .hljs-name {
+  color: #7ee787;
+}
+
+/* Markdown table horizontal scroll & KaTeX display overflow */
+.ds-markdown .ds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.ds-markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0;
+}
+
+@keyframes ds-pulse-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ds-dot-1 {
+  animation: ds-pulse-dot 1.2s infinite ease-in-out;
+}
+.ds-dot-2 {
+  animation: ds-pulse-dot 1.2s infinite ease-in-out 0.18s;
+}
+.ds-dot-3 {
+  animation: ds-pulse-dot 1.2s infinite ease-in-out 0.36s;
+}
+
+/* Tighten the layout without scaling the viewport or mobile text inputs. */
+html { font-size: 15px; }
+#root ._6c7e7df { margin-bottom: 14px; gap: 8px; font-size: 21px; line-height: 28px; }
+#root ._9663006 { padding-bottom: 6px; }
+#root ._0632724.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 14px; }
+#root ._77cefa5 { border-radius: 19px; --line-height: 22px; }
+#root ._77cefa5 .ds-toggle-button { height: 32px; padding-inline: 9px; font-size: 13px; }
+@media (min-width: 768px) {
+  #root ._546d736 { height: 34px; padding-block: 6px; }
+  #root ._77cefa5 { font-size: 15px; }
+  #root ._9a2f8e4 { padding-bottom: 44px; }
+}
+@media (max-width: 600px) {
+  #root ._6c7e7df { font-size: 18px; line-height: 25px; }
+  #root ._77cefa5 .ds-toggle-button { padding-inline: 7px; font-size: 12px; }
+  #root ._77cefa5 select { max-width: 100px; font-size: 12px; }
+}
+
+/* Browser chrome already reserves the top inset outside fullscreen mode. */
+@media screen and (max-width: 767px) and (display-mode: browser) {
+  #root .cb86951c { padding-top: 0; position: fixed; inset: 0; }
+  #root ._765a5cd > header { height: 44px; }
+}
+
+.ls-thinking-glow {
+  font-weight: 600;
+  color: var(--dsw-alias-label-secondary);
+}
+@keyframes ls-thinking-light {
+  from { background-position: 110% center; }
+  to { background-position: -10% center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .ls-thinking-glow {
+      --ink: #606879;
+      --light: #b1c8ff;
+      background: linear-gradient(105deg, var(--ink) 35%, var(--light) 47%, #fff 50%, var(--light) 53%, var(--ink) 65%) 110% center / 270% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 4px rgb(96 145 255 / 25%));
+      animation: ls-thinking-light 1.8s linear infinite;
+    }
+    body[data-ds-dark-theme] .ls-thinking-glow {
+      --ink: #90939d;
+      --light: #d9e7ff;
+    }
+  }
+}

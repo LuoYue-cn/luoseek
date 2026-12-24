@@ -1,0 +1,12 @@
+services:
+  luoseek:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+    volumes:
+      - luoseek_data:/app/data
+volumes:
+  luoseek_data:

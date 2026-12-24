@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.env*
+.git
+data
+
+reference/
+frontend/src/styles/deepseek-upstream.css
+frontend/src/components/DeepSeekIcons.tsx
